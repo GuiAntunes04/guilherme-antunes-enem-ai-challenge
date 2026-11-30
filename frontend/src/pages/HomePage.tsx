@@ -63,7 +63,7 @@ export function HomePage() {
         {statCards.map((stat) => (
           <Card key={stat.label} as="article">
             <p className="text-sm text-muted">{stat.label}</p>
-            <p className="mt-2 font-display text-3xl font-bold text-foreground">
+            <p className="mt-2 text-3xl font-semibold tabular-nums text-foreground">
               {statsLoading ? '—' : stat.value}
             </p>
           </Card>
@@ -74,7 +74,7 @@ export function HomePage() {
         <Card as="section" padding="lg">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="font-display text-lg font-semibold text-foreground">
+              <h2 className="text-base font-semibold text-foreground">
                 Desempenho por matéria
               </h2>
               <p className="mt-1 text-sm text-muted">
@@ -95,7 +95,7 @@ export function HomePage() {
         <Card as="section" padding="lg">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="font-display text-lg font-semibold text-foreground">
+              <h2 className="text-base font-semibold text-foreground">
                 Evolução nos simulados
               </h2>
               <p className="mt-1 text-sm text-muted">
@@ -120,7 +120,7 @@ export function HomePage() {
       </div>
 
       <div className="mt-10">
-        <h2 className="font-display text-lg font-semibold text-foreground">Acesso rápido</h2>
+        <h2 className="text-base font-semibold text-foreground">Acesso rápido</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {quickLinks.map((item) => (
             <Link

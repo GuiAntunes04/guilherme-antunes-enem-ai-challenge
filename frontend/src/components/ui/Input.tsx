@@ -13,7 +13,7 @@ export const inputToneClass: Record<InputTone, { label: string; input: string; h
   dark: {
     label: 'text-muted-foreground',
     input:
-      'border-border bg-surface text-foreground placeholder:text-muted/70 focus:border-accent focus:ring-accent/20',
+      'border-border bg-surface-raised text-foreground placeholder:text-muted/70 focus:border-accent/60 focus:ring-1 focus:ring-accent/25',
     hint: 'text-muted',
   },
   light: {

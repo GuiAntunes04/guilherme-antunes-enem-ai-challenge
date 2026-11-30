@@ -13,12 +13,12 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantClass: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent-strong text-white shadow-sm shadow-accent/20 hover:bg-accent disabled:opacity-60',
+    'bg-accent text-[#042f1f] hover:bg-accent-strong hover:text-white disabled:opacity-60',
   secondary:
-    'border border-border bg-surface-overlay text-muted-foreground hover:border-muted hover:text-foreground disabled:opacity-60',
-  ghost: 'text-muted hover:text-foreground disabled:opacity-60',
+    'border border-border bg-surface-raised text-muted-foreground hover:bg-surface-overlay hover:text-foreground disabled:opacity-60',
+  ghost: 'text-muted hover:bg-surface-overlay hover:text-foreground disabled:opacity-60',
   danger:
-    'border border-red-500/40 bg-red-500/10 text-red-200 hover:bg-red-500/20 disabled:opacity-60',
+    'border border-red-600/90 bg-red-600 text-white hover:bg-red-700 disabled:opacity-60 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-100 dark:hover:bg-red-500/20',
 }
 
 const sizeClass: Record<ButtonSize, string> = {
@@ -40,7 +40,8 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center rounded-lg transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center rounded-lg transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed',
+        variant === 'danger' ? 'focus-visible:outline-red-600 dark:focus-visible:outline-red-400' : 'focus-visible:outline-accent',
         variantClass[variant],
         sizeClass[size],
         fullWidth && 'w-full',

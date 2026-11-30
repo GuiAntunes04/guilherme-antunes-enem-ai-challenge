@@ -55,8 +55,8 @@ export function ThemeToggle({ compact = false, className }: ThemeToggleProps) {
               className={cn(
                 'flex flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition',
                 selected
-                  ? 'bg-accent/15 text-accent'
-                  : 'text-muted hover:bg-surface-overlay hover:text-foreground',
+                  ? 'bg-surface-overlay text-foreground'
+                  : 'text-muted hover:bg-surface-muted hover:text-foreground',
               )}
             >
               <Icon className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />

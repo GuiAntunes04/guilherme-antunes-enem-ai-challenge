@@ -26,7 +26,7 @@ export function Card({
   return (
     <Component
       className={cn(
-        'rounded-[var(--radius-card)] border border-border-subtle bg-surface-raised/90 shadow-sm shadow-black/20',
+        'rounded-[var(--radius-card)] border border-border bg-surface-raised',
         paddingClass[padding],
         className,
       )}

@@ -111,7 +111,7 @@ export function AuthLayout({
             )}
             <h1
               className={cn(
-                'font-display text-2xl font-bold leading-tight sm:text-3xl md:text-[2rem] md:leading-[1.15] lg:text-[2.5rem] xl:text-[2.65rem]',
+                'font-brand text-2xl font-bold leading-tight sm:text-3xl md:text-[2rem] md:leading-[1.15] lg:text-[2.5rem] xl:text-[2.65rem]',
                 marketing.eyebrow ? 'mt-3 sm:mt-4' : 'mt-0',
                 isLight ? 'text-foreground' : 'text-white',
               )}

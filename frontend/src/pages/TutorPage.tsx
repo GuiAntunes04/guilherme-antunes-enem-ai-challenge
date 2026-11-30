@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { TutorChatPanel } from '../components/tutor/TutorChatPanel'
 import { Alert } from '../components/ui/Alert'
 import { Button } from '../components/ui/Button'
+import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useAuth } from '../contexts/AuthContext'
 import {
@@ -35,6 +36,7 @@ export function TutorPage() {
   const [loading, setLoading] = useState(true)
   const [creating, setCreating] = useState(false)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -77,9 +79,6 @@ export function TutorPage() {
 
   async function handleDeleteSession(sessionId: string) {
     if (!token || deletingId) return
-
-    const confirmed = window.confirm('Excluir esta conversa? Esta ação não pode ser desfeita.')
-    if (!confirmed) return
 
     setDeletingId(sessionId)
     setError(null)
@@ -151,7 +150,7 @@ export function TutorPage() {
                       type="button"
                       aria-label="Excluir conversa"
                       disabled={deletingId === item.id}
-                      onClick={() => void handleDeleteSession(item.id)}
+                      onClick={() => setDeleteTargetId(item.id)}
                       className="mr-2 mt-2 rounded px-1.5 py-0.5 text-xs text-muted hover:bg-red-500/10 hover:text-red-300 disabled:opacity-60"
                     >
                       ✕
@@ -179,6 +178,20 @@ export function TutorPage() {
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={deleteTargetId !== null}
+        title="Excluir conversa?"
+        description="Esta conversa será removida permanentemente. Esta ação não pode ser desfeita."
+        confirmLabel={deletingId ? 'Excluindo...' : 'Excluir conversa'}
+        confirmDisabled={deletingId !== null}
+        onCancel={() => setDeleteTargetId(null)}
+        onConfirm={() => {
+          if (deleteTargetId) {
+            void handleDeleteSession(deleteTargetId).finally(() => setDeleteTargetId(null))
+          }
+        }}
+      />
     </div>
   )
 }

@@ -5,8 +5,8 @@ export type ThemePreference = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
 
 export const THEME_META_COLORS: Record<ResolvedTheme, string> = {
-  dark: '#080c14',
-  light: '#f1f5f9',
+  dark: '#171717',
+  light: '#f8f8f8',
 }
 
 export function isThemePreference(value: string | null): value is ThemePreference {
@@ -53,23 +53,23 @@ export type ChartPalette = {
 
 export const CHART_PALETTES: Record<ResolvedTheme, ChartPalette> = {
   dark: {
-    grid: '#243047',
-    tick: '#94a3b8',
-    tickMuted: '#64748b',
-    line: '#2dd4bf',
-    tooltipBg: '#0f1623',
-    tooltipBorder: '#243047',
-    tooltipText: '#eef2f9',
-    fill: '#2dd4bf',
+    grid: '#2e2e2e',
+    tick: '#a3a3a3',
+    tickMuted: '#737373',
+    line: '#3ecf8e',
+    tooltipBg: '#1c1c1c',
+    tooltipBorder: '#2e2e2e',
+    tooltipText: '#ededed',
+    fill: '#3ecf8e',
   },
   light: {
-    grid: '#cbd5e1',
-    tick: '#64748b',
-    tickMuted: '#94a3b8',
-    line: '#0d9488',
+    grid: '#e5e5e5',
+    tick: '#737373',
+    tickMuted: '#a3a3a3',
+    line: '#2bb673',
     tooltipBg: '#ffffff',
-    tooltipBorder: '#cbd5e1',
-    tooltipText: '#0f172a',
-    fill: '#0d9488',
+    tooltipBorder: '#e5e5e5',
+    tooltipText: '#171717',
+    fill: '#2bb673',
   },
 }

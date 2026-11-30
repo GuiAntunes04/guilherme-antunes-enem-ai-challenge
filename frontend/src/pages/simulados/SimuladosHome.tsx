@@ -344,7 +344,7 @@ export function SimuladosHome() {
       />
 
       <section className="rounded-[var(--radius-card)] border border-border-subtle bg-surface-raised/90 p-6">
-        <h2 className="font-display text-lg font-semibold text-foreground">Novo simulado</h2>
+        <h2 className="text-base font-semibold text-foreground">Novo simulado</h2>
 
         {error && (
           <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
